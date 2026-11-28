@@ -1,0 +1,21 @@
+# C/C++ build output
+/build/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
