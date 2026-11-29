@@ -43,5 +43,25 @@ int main()
     }
 }
 ```
+```cpp
+#include <thread>
 
+class thread_guard
+{
+private:
+    std::thread& m_thread;
+
+public:
+    explicit thread_guard(std::thread& other) noexcept : m_thread(other) {}
+    thread_guard() = delete;
+    thread_guard(const thread_guard&) = delete;
+    thread_guard& operator=(const thread_guard&) = delete;
+    
+    ~thread_guard()
+    {
+        if(m_thread.joinable())
+            m_thread.join();
+    }
+}
+```
 传统写法需要在每条可能的退出路径上手动关闭文件；RAII 则让编译器根据作用域自动释放资源。
