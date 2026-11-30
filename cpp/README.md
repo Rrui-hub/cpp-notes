@@ -4,6 +4,12 @@
 
 建议按标准版本建立子目录，例如 `cpp11/`、`cpp14/`、`cpp17/`、`cpp20/`；笔记中注明对应标准，并优先使用标准库中的现代、安全写法。
 
+## 智能指针
+
+C++11 起提供 `std::unique_ptr`、`std::shared_ptr` 和 `std::weak_ptr`，用于以 RAII 管理动态对象。它们分别表达独占所有权、共享所有权和不拥有对象的观察关系。
+
+具体使用场景、所有权传递和注意事项见[智能指针笔记](../programming-concepts/smart-pointers.md)；可编译示例见 `smart_pointers.cpp`。
+
 ## std::for_each
 
 `std::for_each` 位于 `<algorithm>` 中，用于依次访问由迭代器范围指定的元素，并对每个元素执行一个可调用对象。
@@ -151,6 +157,20 @@ int main()
 ```
 
 `const auto&` 让绑定通过常量引用访问元素，避免复制映射表中的键值对，并禁止通过绑定修改元素。使用 `auto [name, score]` 则会按值创建绑定对象；若需要修改原对象，可使用 `auto& [name, score]`，但绑定对象必须允许修改。
+
+### 为自定义类提供结构化绑定接口
+
+除了聚合类成员分解，自定义类也可以实现 tuple-like 接口，让调用者按指定顺序绑定其逻辑元素。这对于封装私有成员、但希望公开少量结构化数据的类型很有用。
+
+C++17 的 tuple-like 结构化绑定需要：
+
+1. 为自定义类型特化 `std::tuple_size`，提供编译期元素数量；
+2. 为每个元素索引特化 `std::tuple_element<I, T>`，指定对应元素类型；
+3. 提供 `get<I>(object)`。将 `get` 放在自定义类型所在的命名空间中，使其能通过 ADL（实参依赖查找）找到；也可以实现成员模板 `object.get<I>()`。
+
+`std::tuple_size` 和 `std::tuple_element` 的特化是允许的标准库扩展点；不要在 `std` 中添加自定义 `get` 重载。`get` 应返回适当的引用，并根据对象的 const 性及值类别提供重载，否则绑定可能意外复制元素，或无法用于常量对象。
+
+完整示例见 [structured_bindings_custom.cpp](./structured_bindings_custom.cpp)：其中 `Point` 隐藏内部坐标，通过 tuple-like 接口支持 `auto [x, y]`、`auto& [x, y]` 和 `const auto& [x, y]`。C++17 编译即可运行。
 
 ### 限制与注意事项
 

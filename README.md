@@ -16,6 +16,8 @@
 - C++ 新特性按标准版本归类，例如 `cpp/cpp11/`、`cpp/cpp17/`。
 - 内容有较大调整时，在文中注明适用的标准版本或背景，避免旧笔记失去上下文。
 
+当前编程思想笔记：[RAII](./programming-concepts/raii.md)、[智能指针](./programming-concepts/smart-pointers.md)。
+
 ## 使用 Git
 
 每次完成一组相关笔记后检查改动并提交：
